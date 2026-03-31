@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Zone Deployment Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="side-panel">
+      <div class="panel-card hero-card">
+        <p class="eyebrow">Hyderabad City Police</p>
+        <h1>Dy. Comm. Traffic - II Zone</h1>
+        <p class="hero-copy">
+          Daily deployment analysis of assigned police stations with live zone visibility, next-hour traffic prediction,
+          and operational overlays for VIP and event scenarios.
+        </p>
+        <div class="status-strip">
+          <span class="status-pill live">Live Simulation</span>
+          <span class="status-pill">6 Stations</span>
+          <span class="status-pill">Next 60 Min Forecast</span>
+        </div>
+      </div>
+
+      <div class="panel-card control-card">
+        <div class="card-title-row">
+          <h2>Operational Controls</h2>
+          <span id="lastUpdatedLabel" class="micro-copy">Refreshing</span>
+        </div>
+        <label class="input-group">
+          <span class="input-label">Personnel available</span>
+          <input id="personnelInput" type="number" min="0" value="88" inputmode="numeric">
+        </label>
+        <label class="toggle-row">
+          <span>VIP movement mode</span>
+          <input id="vipToggle" type="checkbox">
+        </label>
+        <label class="toggle-row">
+          <span>Event surge mode</span>
+          <input id="eventToggle" type="checkbox">
+        </label>
+        <div class="legend-block">
+          <div class="legend-title">Heat zone severity</div>
+          <div class="legend-scale">
+            <span class="severity low">Low</span>
+            <span class="severity moderate">Moderate</span>
+            <span class="severity high">High</span>
+            <span class="severity critical">Critical</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="card-title-row">
+          <h2>Zone Snapshot</h2>
+          <span id="zonePressureLabel" class="metric-chip">Normal</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label">Deployed Units</span>
+            <strong id="deployedUnitsValue">0</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Personnel Available</span>
+            <strong id="availablePersonnelValue">0</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Critical Nodes</span>
+            <strong id="criticalNodesValue">0</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Predicted Peak</span>
+            <strong id="predictedPeakValue">0%</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Response Focus</span>
+            <strong id="responseFocusValue">Central</strong>
+          </div>
+          <div class="metric-tile timestamp-tile">
+            <span class="metric-label">Last Refreshed</span>
+            <strong id="refreshedAtValue">--:--</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card roster-card">
+        <div class="card-title-row">
+          <h2>Station Deployment Analysis</h2>
+          <span class="micro-copy">Assigned stations</span>
+        </div>
+        <div id="stationList" class="station-list"></div>
+      </div>
+    </aside>
+
+    <main class="map-stage">
+      <section class="map-header">
+        <div>
+          <p class="eyebrow">Operational View</p>
+          <h2>Real-time map, corridor stress, and next-hour forecast</h2>
+        </div>
+        <div class="briefing-card">
+          <span class="briefing-label">Deployment brief</span>
+          <p id="briefingText">
+            Monitoring city corridors under standard weekday traffic conditions.
+          </p>
+        </div>
+      </section>
+
+      <section class="map-card">
+        <div id="map"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.GOOGLE_MAPS_API_KEY = "AIzaSyCiyftLxuHTBG5h2tJyAc6-6wHGr7lq-aI";
+  </script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
